@@ -39,12 +39,6 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute(['id' => $nb_alea]); 
 $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if ($result) {
-    echo $result['mot'];
-} else {
-    echo "Aucun résultat trouvé.";
-}
-
 ?>
 </head>
 <body>
@@ -70,7 +64,7 @@ if ($result) {
             </div>
             <hr />
             <div class="button">
-                <a href="#Games">Games</a>
+                <a href="#Games"><?php echo $result['mot']?></a>
             </div>
         </div>
     </div>
@@ -135,14 +129,14 @@ if ($result) {
                     <button class="keyboard">M</button>
                 </div>
                 <div class="row">
-                    <button class="keyboard">ENTER</button>
+                    <button class="enter">ENTER</button>
                     <button class="keyboard">W</button>
                     <button class="keyboard">X</button>
                     <button class="keyboard">C</button>
                     <button class="keyboard">V</button>
                     <button class="keyboard">B</button>
                     <button class="keyboard">N</button>
-                    <button class="keyboard">DELETE<?php echo $result['mot'] ?></button>
+                    <button class="delete">DELETE</button>
                 </div> 
             </div>
         </div>
