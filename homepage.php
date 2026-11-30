@@ -82,31 +82,31 @@ if ($result) {
                 </div>
                 <hr />
                 <div class="grille">
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
-                    <div></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
                 </div>
             </div>
             <div class="keyboard_random">
@@ -137,7 +137,7 @@ if ($result) {
                 <button class="keyboard">B</button>
                 <button class="keyboard">N</button>
                 <button class="keyboard">ENTER</button>
-                <button class="keyboard">DELETE</button>
+                <button class="keyboard">DELETE <?php echo $result['mot'] ?></button>
             </div>
         </div>
     </main>

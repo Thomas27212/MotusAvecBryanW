@@ -187,3 +187,21 @@ a{
   width: 3rem;
   padding: 1rem;
 }
+
+.grille input {
+    width: 60px;
+    height: 60px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    caret-color: transparent;
+    line-height: 60px;
+    padding: 0;
+    margin: -5px;
+    height: 50px;
+}
