@@ -209,7 +209,7 @@ a{
   align-items: center;
 }
 
-.grille input {
+.grille input:not([type="hidden"]) {
     width: 60px;
     height: 60px;
     background: transparent;
