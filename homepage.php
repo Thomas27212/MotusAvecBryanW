@@ -76,49 +76,36 @@ $result = $stmt->fetch(PDO::FETCH_ASSOC);
                 </div>
                 <hr />
                 <form method="post">
-                    <input type="hidden" name="ligne" value="1">
                 <div class="grille">
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    </form>
-                    <form method="post">
-                    <input type="hidden" name="ligne" value="2">
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    </form>
-                    <form method="post">
-                    <input type="hidden" name="ligne" value="3">
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    </form>
-                    <form method="post">
-                    <input type="hidden" name="ligne" value="4">
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    </form>
-                    <form method="post">
-                    <input type="hidden" name="ligne" value="5">
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
-                    </form>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
                 </div>
                 <hr />
                 <button class="button validation" type="submit">validationer</button>
+                </form>
             <div class="keyboard_random">
                 <div class="row">
                     <button class="keyboard">A</button>
