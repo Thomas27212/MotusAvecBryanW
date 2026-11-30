@@ -106,6 +106,7 @@ $result = $stmt->fetch(PDO::FETCH_ASSOC);
                 <hr />
                 <button class="button validation" type="submit">validationer</button>
                 </form>
+            </div>
             <div class="keyboard_random">
                 <div class="row">
                     <button class="keyboard">A</button>
