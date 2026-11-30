@@ -228,17 +228,18 @@ a{
 }
 
 .row > * {
-    width: 40px;
-    height: 40px;
+    width: 4rem;
+    height: 5rem;
     background-color: var(--bg-elevated);
     border: 1px solid var(--border-subtle);
-    border-radius: 5px;
+    border-radius: 10px;
     color: var(--text-primary);
-    font-size: 1rem;
+    font-size: 2rem;
     font-weight: bold;
     text-transform: uppercase;
     cursor: pointer;
     margin: 2px;
+    padding: 1rem;
 }
 
 .keyboard:hover{
@@ -247,12 +248,31 @@ a{
 }
 
 .enter, .delete {
-    width: 80px;
+  font-size: 1.5rem;
+    width: 8.5rem;
     border: 1px solid var(--neon-blue);
 }
 
 .enter:hover, .delete:hover {
     background-color: var(--neon-blue);
     color: var(--text-inverse);
+}
+
+.button.validation{
+  background-color: var(--neon-blue);
+  color: var(--text-inverse);
+  border: 1px solid var(--neon-blue);
+  font-size: 1.5rem;
+  width: 8.5rem;
+  border-radius: 10px;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+button.validation:hover{
+  background-color: var(--neon-pink);
+  border: 1px solid var(--neon-pink);
+  color: var(--text-inverse);
 }
 

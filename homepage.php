@@ -117,8 +117,8 @@ $result = $stmt->fetch(PDO::FETCH_ASSOC);
                     <div><input type="text" name="lettres[]" class="case" maxlength="1" required></div>
                     </form>
                 </div>
-                <button type="submit">validationer</button>
-                </div>
+                <hr />
+                <button class="button validation" type="submit">validationer</button>
             <div class="keyboard_random">
                 <div class="row">
                     <button class="keyboard">A</button>
