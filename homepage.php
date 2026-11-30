@@ -29,14 +29,11 @@ try {
 
 
 // Creation d'un nombre aleatoire qui def le mot 
-$min = 2;
-$max = 3620;
-$nb_alea = rand($min, $max);
+
 
 // Récupérer une valeur précise
-$sql = "SELECT mot FROM mots WHERE id_mots = :id";
-$stmt = $pdo->prepare($sql);
-$stmt->execute(['id' => $nb_alea]); 
+$sql = "SELECT mot FROM mots ORDER BY RAND() LIMIT 1";
+$stmt = $pdo->query($sql);
 $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
 ?>
@@ -104,9 +101,18 @@ $result = $stmt->fetch(PDO::FETCH_ASSOC);
                     <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
                 </div>
                 <hr />
-                <button class="button validation" type="submit">validationer</button>
+                <button+ class="button validation" type="submit">validationer</button>
                 </form>
             </div>
+            <?php
+
+    $mot1 = strtoupper(implode('', $_POST['lettres1'] ?? []));
+    $mot2 = strtoupper(implode('', $_POST['lettres2'] ?? []));
+    $mot3 = strtoupper(implode('', $_POST['lettres3'] ?? []));
+    $mot4 = strtoupper(implode('', $_POST['lettres4'] ?? []));
+    $mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
+            
+            ?>
             <div class="keyboard_random">
                 <div class="row">
                     <button class="keyboard">A</button>
