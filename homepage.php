@@ -110,34 +110,40 @@ if ($result) {
                 </div>
             </div>
             <div class="keyboard_random">
-                <button class="keyboard">A</button>
-                <button class="keyboard">Z</button>
-                <button class="keyboard">E</button>
-                <button class="keyboard">R</button>
-                <button class="keyboard">T</button>
-                <button class="keyboard">Y</button>
-                <button class="keyboard">U</button>
-                <button class="keyboard">I</button>
-                <button class="keyboard">O</button>
-                <button class="keyboard">P</button>
-                <button class="keyboard">Q</button>
-                <button class="keyboard">S</button>
-                <button class="keyboard">D</button>
-                <button class="keyboard">F</button>
-                <button class="keyboard">G</button>
-                <button class="keyboard">H</button>
-                <button class="keyboard">J</button>
-                <button class="keyboard">K</button>
-                <button class="keyboard">L</button>
-                <button class="keyboard">M</button>
-                <button class="keyboard">W</button>
-                <button class="keyboard">X</button>
-                <button class="keyboard">C</button>
-                <button class="keyboard">V</button>
-                <button class="keyboard">B</button>
-                <button class="keyboard">N</button>
-                <button class="keyboard">ENTER</button>
-                <button class="keyboard">DELETE <?php echo $result['mot'] ?></button>
+                <div class="row">
+                    <button class="keyboard">A</button>
+                    <button class="keyboard">Z</button>
+                    <button class="keyboard">E</button>
+                    <button class="keyboard">R</button>
+                    <button class="keyboard">T</button>
+                    <button class="keyboard">Y</button>
+                    <button class="keyboard">U</button>
+                    <button class="keyboard">I</button>
+                    <button class="keyboard">O</button>
+                    <button class="keyboard">P</button>
+                </div>
+                <div class="row">
+                    <button class="keyboard">Q</button>
+                    <button class="keyboard">S</button>
+                    <button class="keyboard">D</button>
+                    <button class="keyboard">F</button>
+                    <button class="keyboard">G</button>
+                    <button class="keyboard">H</button>
+                    <button class="keyboard">J</button>
+                    <button class="keyboard">K</button>
+                    <button class="keyboard">L</button>
+                    <button class="keyboard">M</button>
+                </div>
+                <div class="row">
+                    <button class="keyboard">ENTER</button>
+                    <button class="keyboard">W</button>
+                    <button class="keyboard">X</button>
+                    <button class="keyboard">C</button>
+                    <button class="keyboard">V</button>
+                    <button class="keyboard">B</button>
+                    <button class="keyboard">N</button>
+                    <button class="keyboard">DELETE<?php echo $result['mot'] ?></button>
+                </div> 
             </div>
         </div>
     </main>
