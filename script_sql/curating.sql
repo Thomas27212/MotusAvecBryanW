@@ -1,0 +1,2 @@
+DELETE FROM mots
+WHERE mot NOT REGEXP '^[A-Z]{5}$';
