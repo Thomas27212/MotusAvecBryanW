@@ -24,3 +24,11 @@ document.querySelectorAll('.grille input').forEach((input, i, inputs) => {
         }
     });
 });
+var height = 5;
+var width = 5;
+
+var row = 0;
+var col = 0;
+
+var gameover = false;
+var word = '';
