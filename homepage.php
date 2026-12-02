@@ -27,15 +27,18 @@ try {
     die("Erreur de connexion : " . $e->getMessage());
 }
 
-
-// Creation d'un nombre aleatoire qui def le mot 
-
-
-// Récupérer une valeur précise
 $sql = "SELECT mot FROM mots ORDER BY RAND() LIMIT 1";
 $stmt = $pdo->query($sql);
 $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
+$mot1 = $mot2 = $mot3 = $mot4 = $mot5 = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$mot1 = strtoupper(implode('', $_POST['lettres1'] ?? []));
+$mot2 = strtoupper(implode('', $_POST['lettres2'] ?? []));
+$mot3 = strtoupper(implode('', $_POST['lettres3'] ?? []));
+$mot4 = strtoupper(implode('', $_POST['lettres4'] ?? []));
+$mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
+}
 ?>
 </head>
 <body>
@@ -61,7 +64,7 @@ $result = $stmt->fetch(PDO::FETCH_ASSOC);
             </div>
             <hr />
             <div class="button">
-                <a href="#Games"><?php echo $result['mot']?></a>
+                <a href="#Games"><?php echo $result['mot'];?></a>
             </div>
         </div>
     </div>
@@ -74,34 +77,34 @@ $result = $stmt->fetch(PDO::FETCH_ASSOC);
                 <hr />
                 <form method="post">
                 <div class="grille">
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" required></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
+                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
                 </div>
                 <hr />
-                <button+ class="button validation" type="submit">validationer</button>
+                <button class="button validation" type="submit">validationer</button>
                 </form>
             </div>
             <?php
@@ -111,11 +114,30 @@ $result = $stmt->fetch(PDO::FETCH_ASSOC);
     $mot3 = strtoupper(implode('', $_POST['lettres3'] ?? []));
     $mot4 = strtoupper(implode('', $_POST['lettres4'] ?? []));
     $mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
-            
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $sql = "SELECT COUNT(*) FROM mots WHERE mot = :mot";
+    $stmt = $pdo->prepare($sql);
+    $motsSaisis = [$mot1, $mot2, $mot3, $mot4, $mot5];
+
+foreach ($motsSaisis as $i => $mot) {
+    if ($mot === '') {
+        continue;
+    }
+    $stmt->execute(['mot' => $mot]);
+    $nombre = $stmt->fetchColumn();
+    $numero = $i + 1;
+    if ($nombre > 0) {
+        echo "$mot existe<br>";
+    } else {
+        echo "$mot n'existe pas<br>";
+    }
+}
+    }
+       
             ?>
             <div class="keyboard_random">
                 <div class="row">
-                    <button class="keyboard">A</button>
+                    <button class="keyboard">A <?php  echo $mot1; echo $mot2 ?></button>
                     <button class="keyboard">Z</button>
                     <button class="keyboard">E</button>
                     <button class="keyboard">R</button>
