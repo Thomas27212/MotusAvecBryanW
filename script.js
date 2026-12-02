@@ -32,3 +32,38 @@ var col = 0;
 
 var gameover = false;
 var word = '';
+
+const casesGrille = [...document.querySelectorAll('.grille input.case')];
+let indexCaseActive = 0;
+
+if (casesGrille.length) {
+    casesGrille[0].focus();
+
+    document.addEventListener('focusin', (event) => {
+        const index = casesGrille.indexOf(event.target);
+        if (index !== -1) indexCaseActive = index;
+    });
+
+    document.querySelectorAll('.keyboard').forEach((touche) => {
+        touche.addEventListener('click', () => {
+            const cellule = casesGrille[indexCaseActive];
+            cellule.value = touche.textContent.trim().toUpperCase();
+            cellule.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+    });
+
+    document.querySelector('.delete')?.addEventListener('click', () => {
+        if (casesGrille[indexCaseActive].value) {
+            casesGrille[indexCaseActive].value = '';
+            casesGrille[indexCaseActive].focus();
+        } else if (indexCaseActive > 0) {
+            indexCaseActive--;
+            casesGrille[indexCaseActive].value = '';
+            casesGrille[indexCaseActive].focus();
+        }
+    });
+
+    document.querySelector('.enter')?.addEventListener('click', () => {
+        casesGrille[0].form?.requestSubmit();
+    });
+}
