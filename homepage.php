@@ -1,6 +1,4 @@
 <?php
-
-
 // db.php
 // Charge le fichier .env
 $env = parse_ini_file(__DIR__ . '/.env');
@@ -18,7 +16,6 @@ try {
     die("Erreur de connexion : " . $e->getMessage());
 }
 
-
 session_start();
 if (isset($_GET['nouveau'])) {
     unset($_SESSION['mot_cible']);
@@ -34,18 +31,17 @@ $result = $_SESSION['mot_cible'];
 
 $mot1 = $mot2 = $mot3 = $mot4 = $mot5 = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-$mot1 = strtoupper(implode('', $_POST['lettres1'] ?? []));
-$mot2 = strtoupper(implode('', $_POST['lettres2'] ?? []));
-$mot3 = strtoupper(implode('', $_POST['lettres3'] ?? []));
-$mot4 = strtoupper(implode('', $_POST['lettres4'] ?? []));
-$mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
+    $mot1 = strtoupper(implode('', $_POST['lettres1'] ?? []));
+    $mot2 = strtoupper(implode('', $_POST['lettres2'] ?? []));
+    $mot3 = strtoupper(implode('', $_POST['lettres3'] ?? []));
+    $mot4 = strtoupper(implode('', $_POST['lettres4'] ?? []));
+    $mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
 }
-
 
 function comparerMot(string $saisie, string $cible): array
 {
     $saisie = strtoupper($saisie);
-    $cible  = strtoupper($cible);
+    $cible = strtoupper($cible);
     $resultat = array_fill(0, strlen($cible), 'gris');
 
     $cibleRestante = str_split($cible);
@@ -58,7 +54,8 @@ function comparerMot(string $saisie, string $cible): array
     }
 
     for ($i = 0; $i < strlen($cible); $i++) {
-        if ($resultat[$i] === 'vert') continue;
+        if ($resultat[$i] === 'vert')
+            continue;
 
         $pos = array_search($saisie[$i], $cibleRestante, true);
         if ($pos !== false) {
@@ -73,6 +70,7 @@ function comparerMot(string $saisie, string $cible): array
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -81,15 +79,26 @@ function comparerMot(string $saisie, string $cible): array
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Federant&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<?php
-
-?>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Federant&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    
+<?php if ($tentative !== null): ?>
+    <div class="tentative-affichee">
+        <?php foreach (str_split($tentative['mot']) as $i => $lettre): ?>
+            <span class="case-affichee <?= $tentative['resultat'][$i] ?>">
+                <?= htmlspecialchars($lettre) ?>
+            </span>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
+    
 </head>
+
 <body>
     <header>
         <div class="button logo">
-               <a href="homepage.php"> <img src="./img/Gemini_Generated_Image_h7nxcjh7nxcjh7nx-removebg-preview.png"></a>
+            <a href="homepage.php"> <img src="./img/Gemini_Generated_Image_h7nxcjh7nxcjh7nx-removebg-preview.png"></a>
         </div>
         <div class="button title">
             BRAINRODLE
@@ -111,16 +120,16 @@ function comparerMot(string $saisie, string $cible): array
             <div class="button">
                 <a href="#Games"><?php echo $result;
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $test = comparerMot($mot1, $result);
-    echo '<pre>' . print_r($test, true) . '</pre>';
-    echo '<pre>Cible : ' . $result . '</pre>';
-}?></a>
+                    $test = comparerMot($mot1, $result);
+                    echo '<pre>' . print_r($test, true) . '</pre>';
+                    echo '<pre>Cible : ' . $result . '</pre>';
+                } ?></a>
             </div>
-            
-                <div class="button">
-    <a href="?nouveau=1">Nouveau mot</a>
-</div>
-            
+
+            <div class="button">
+                <a href="?nouveau=1">Nouveau mot</a>
+            </div>
+
         </div>
     </div>
     <main>
@@ -131,64 +140,64 @@ function comparerMot(string $saisie, string $cible): array
                 </div>
                 <hr />
                 <form method="post">
-                <div class="grille">
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres1[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres2[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres3[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres4[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
-                    <div><input type="text" name="lettres5[]" class="case" maxlength="1" ></div>
-                </div>
-                <hr />
-                <button class="button validation" type="submit">validationer</button>
+                    <div class="grille">
+                        <div><input type="text" name="lettres1[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres1[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres1[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres1[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres1[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres2[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres2[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres2[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres2[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres2[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres3[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres3[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres3[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres3[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres3[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres4[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres4[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres4[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres4[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres4[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres5[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres5[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres5[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres5[]" class="case" maxlength="1"></div>
+                        <div><input type="text" name="lettres5[]" class="case" maxlength="1"></div>
+                    </div>
+                    <hr />
+                    <button class="button validation" type="submit">validationer</button>
                 </form>
             </div>
             <?php
 
-    $mot1 = strtoupper(implode('', $_POST['lettres1'] ?? []));
-    $mot2 = strtoupper(implode('', $_POST['lettres2'] ?? []));
-    $mot3 = strtoupper(implode('', $_POST['lettres3'] ?? []));
-    $mot4 = strtoupper(implode('', $_POST['lettres4'] ?? []));
-    $mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $sql = "SELECT COUNT(*) FROM mots WHERE mot = :mot";
-    $stmt = $pdo->prepare($sql);
-    $motsSaisis = [$mot1, $mot2, $mot3, $mot4, $mot5];
+            $mot1 = strtoupper(implode('', $_POST['lettres1'] ?? []));
+            $mot2 = strtoupper(implode('', $_POST['lettres2'] ?? []));
+            $mot3 = strtoupper(implode('', $_POST['lettres3'] ?? []));
+            $mot4 = strtoupper(implode('', $_POST['lettres4'] ?? []));
+            $mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $sql = "SELECT COUNT(*) FROM mots WHERE mot = :mot";
+                $stmt = $pdo->prepare($sql);
+                $motsSaisis = [$mot1, $mot2, $mot3, $mot4, $mot5];
 
-foreach ($motsSaisis as $i => $mot) {
-    if ($mot === '') {
-        continue;
-    }
-    $stmt->execute(['mot' => $mot]);
-    $nombre = $stmt->fetchColumn();
-    $numero = $i + 1;
-    if ($nombre > 0) {
-        echo "$mot existe<br>";
-    } else {
-        echo "$mot n'existe pas<br>";
-    }
-}
-    }
-       
+                foreach ($motsSaisis as $i => $mot) {
+                    if ($mot === '') {
+                        continue;
+                    }
+                    $stmt->execute(['mot' => $mot]);
+                    $nombre = $stmt->fetchColumn();
+                    $numero = $i + 1;
+                    if ($nombre > 0) {
+                        echo "$mot existe<br>";
+                    } else {
+                        echo "$mot n'existe pas<br>";
+                    }
+                }
+            }
+
             ?>
             <div class="keyboard_random">
                 <div class="row">
@@ -224,12 +233,13 @@ foreach ($motsSaisis as $i => $mot) {
                     <button class="keyboard">B</button>
                     <button class="keyboard">N</button>
                     <button class="delete">DELETE</button>
-                </div> 
+                </div>
             </div>
         </div>
     </main>
 
-<script src="script.js"></script> 
+    <script src="script.js"></script>
 
 </body>
+
 </html>
