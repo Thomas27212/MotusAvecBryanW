@@ -125,11 +125,10 @@ function comparerMot(string $saisie, string $cible): array
                     echo '<pre>Cible : ' . $result . '</pre>';
                 } ?></a>
             </div>
-
+            <hr />
             <div class="button">
                 <a href="?nouveau=1">Nouveau mot</a>
             </div>
-
         </div>
     </div>
     <main>

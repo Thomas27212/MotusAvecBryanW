@@ -124,7 +124,7 @@ a{
 }
 
 .dock{
-  width: 18rem;
+  width: fit-content;
   display: flex;
   padding: 0.3rem;
   justify-content: center;
