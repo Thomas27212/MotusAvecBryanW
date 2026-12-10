@@ -10,6 +10,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Federant&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <?php
+
+
+session_start();
+if (!isset($_SESSION['mot_cible'])) {
+$sql = "SELECT mot FROM mots ORDER BY RAND() LIMIT 1";
+$stmt = $pdo->query($sql);
+$result = $stmt->fetch(PDO::FETCH_ASSOC);
+}
+$result = $_SESSION['mot_cible'];
+
+
 // db.php
 // Charge le fichier .env
 $env = parse_ini_file(__DIR__ . '/.env');
@@ -27,9 +38,7 @@ try {
     die("Erreur de connexion : " . $e->getMessage());
 }
 
-$sql = "SELECT mot FROM mots ORDER BY RAND() LIMIT 1";
-$stmt = $pdo->query($sql);
-$result = $stmt->fetch(PDO::FETCH_ASSOC);
+
 
 $mot1 = $mot2 = $mot3 = $mot4 = $mot5 = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -39,6 +48,40 @@ $mot3 = strtoupper(implode('', $_POST['lettres3'] ?? []));
 $mot4 = strtoupper(implode('', $_POST['lettres4'] ?? []));
 $mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
 }
+
+
+function comparerMot(string $saisie, string $cible): array
+{
+    $saisie = strtoupper($saisie);
+    $cible  = strtoupper($cible);
+    $resultat = array_fill(0, strlen($cible), 'gris');
+
+    // Reste à consommer dans la cible (pour gérer les doublons)
+    $cibleRestante = str_split($cible);
+
+    // Passe 1 : les verts
+    for ($i = 0; $i < strlen($cible); $i++) {
+        if ($saisie[$i] === $cible[$i]) {
+            $resultat[$i] = 'vert';
+            $cibleRestante[$i] = null; // consommée
+        }
+    }
+
+    // Passe 2 : les jaunes
+    for ($i = 0; $i < strlen($cible); $i++) {
+        if ($resultat[$i] === 'vert') continue;
+
+        $pos = array_search($saisie[$i], $cibleRestante, true);
+        if ($pos !== false) {
+            $resultat[$i] = 'jaune';
+            $cibleRestante[$pos] = null; // consommée
+        }
+    }
+
+    return $resultat;
+}
+
+
 ?>
 </head>
 <body>
@@ -64,7 +107,13 @@ $mot5 = strtoupper(implode('', $_POST['lettres5'] ?? []));
             </div>
             <hr />
             <div class="button">
-                <a href="#Games"><?php echo $result['mot'];?></a>
+                <a href="#Games"><?php echo $result;
+                if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $test = comparerMot($mot1, $result);
+    echo '<pre>' . print_r($test, true) . '</pre>';
+    // et le mot cible pour vérifier (à retirer plus tard !)
+    echo '<pre>Cible : ' . $result . '</pre>';
+}?></a>
             </div>
         </div>
     </div>
