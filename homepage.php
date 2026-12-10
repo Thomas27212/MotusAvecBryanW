@@ -1,24 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brainrodle</title>
-    <audio id="testSound" src="sounds/bass-only.mp3" preload="auto"></audio>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Federant&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <?php
-
-
-session_start();
-if (!isset($_SESSION['mot_cible'])) {
-$sql = "SELECT mot FROM mots ORDER BY RAND() LIMIT 1";
-$stmt = $pdo->query($sql);
-$result = $stmt->fetch(PDO::FETCH_ASSOC);
-}
-$result = $_SESSION['mot_cible'];
 
 
 // db.php
@@ -39,6 +19,18 @@ try {
 }
 
 
+session_start();
+if (isset($_GET['nouveau'])) {
+    unset($_SESSION['mot_cible']);
+    header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'));
+    exit;
+}
+
+if (!isset($_SESSION['mot_cible'])) {
+    $stmt = $pdo->query("SELECT mot FROM mots ORDER BY RAND() LIMIT 1");
+    $_SESSION['mot_cible'] = strtoupper($stmt->fetchColumn());
+}
+$result = $_SESSION['mot_cible'];
 
 $mot1 = $mot2 = $mot3 = $mot4 = $mot5 = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -56,31 +48,41 @@ function comparerMot(string $saisie, string $cible): array
     $cible  = strtoupper($cible);
     $resultat = array_fill(0, strlen($cible), 'gris');
 
-    // Reste à consommer dans la cible (pour gérer les doublons)
     $cibleRestante = str_split($cible);
 
-    // Passe 1 : les verts
     for ($i = 0; $i < strlen($cible); $i++) {
         if ($saisie[$i] === $cible[$i]) {
             $resultat[$i] = 'vert';
-            $cibleRestante[$i] = null; // consommée
+            $cibleRestante[$i] = null;
         }
     }
 
-    // Passe 2 : les jaunes
     for ($i = 0; $i < strlen($cible); $i++) {
         if ($resultat[$i] === 'vert') continue;
 
         $pos = array_search($saisie[$i], $cibleRestante, true);
         if ($pos !== false) {
             $resultat[$i] = 'jaune';
-            $cibleRestante[$pos] = null; // consommée
+            $cibleRestante[$pos] = null;
         }
     }
 
     return $resultat;
 }
 
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brainrodle</title>
+    <audio id="testSound" src="sounds/bass-only.mp3" preload="auto"></audio>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Federant&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<?php
 
 ?>
 </head>
@@ -111,10 +113,14 @@ function comparerMot(string $saisie, string $cible): array
                 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $test = comparerMot($mot1, $result);
     echo '<pre>' . print_r($test, true) . '</pre>';
-    // et le mot cible pour vérifier (à retirer plus tard !)
     echo '<pre>Cible : ' . $result . '</pre>';
 }?></a>
             </div>
+            
+                <div class="button">
+    <a href="?nouveau=1">Nouveau mot</a>
+</div>
+            
         </div>
     </div>
     <main>
@@ -186,7 +192,7 @@ foreach ($motsSaisis as $i => $mot) {
             ?>
             <div class="keyboard_random">
                 <div class="row">
-                    <button class="keyboard">A <?php  echo $mot1; echo $mot2 ?></button>
+                    <button class="keyboard">A</button>
                     <button class="keyboard">Z</button>
                     <button class="keyboard">E</button>
                     <button class="keyboard">R</button>
